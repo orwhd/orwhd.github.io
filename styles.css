@@ -7,7 +7,7 @@
     --color-link: #0000ee;
     --color-link-visited: #551a8b;
     --color-rule: #b8b8b8;
-    --font-mono: 'Source Code Pro', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --space-section: 3.25rem;
     --space-item: 1rem;
     --content-inline-padding: clamp(1rem, 10vw, 9rem);
@@ -16,7 +16,7 @@
   html {
     background-color: var(--color-bg);
     color: var(--color-fg);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     line-height: 1.5;
     overflow-wrap: break-word;
     -webkit-text-size-adjust: 100%;
@@ -114,33 +114,40 @@
   .home-stack {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-section);
+    font-weight: 600;
+    text-align: start;
   }
 
   .home-identity {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 2.75rem;
   }
 
   .site-name {
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.5;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.15;
   }
 
   .home-section {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-item);
   }
 
   .section-label {
     font-size: 1rem;
-    font-weight: 400;
+    font-weight: 600;
+  }
+
+  .home-stack .section-label {
+    font-size: 1.5rem;
+    line-height: 1.25;
   }
 
   .link-list {
@@ -149,14 +156,14 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.95rem;
   }
 
   .link-list-inline {
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.9rem;
   }
 
@@ -324,6 +331,120 @@
     max-block-size: 60dvh;
     object-fit: contain;
     background-color: var(--color-bg);
+  }
+
+  /* Minimalist pointer-scrub scroll-snap carousel */
+  .carousel {
+    inline-size: 100%;
+  }
+
+  .carousel-stage {
+    position: relative;
+  }
+
+  .carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+    aspect-ratio: 1024 / 634;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-slide {
+    flex: 0 0 100%;
+    min-inline-size: 0;
+    scroll-snap-align: center;
+  }
+
+  .carousel-slide img {
+    inline-size: 100%;
+    block-size: 100%;
+    max-block-size: none;
+    object-fit: cover;
+  }
+
+  /* Sliding hollow rectangle (active) + fixed vertical bars (nearby slides) */
+  .carousel-markers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-block-start: 0.7rem;
+  }
+
+  .carousel-marker-rail {
+    --rect-w: 26px;
+    --bar-w: 1.5px;
+    --bar-gap: 10px;
+    --rail-step: calc(var(--bar-w) + var(--bar-gap));
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    inline-size: calc(var(--rect-w) + (var(--slide-count, 2) - 1) * var(--rail-step));
+    block-size: 24px;
+  }
+
+  .carousel-active-rect {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: var(--rect-w);
+    block-size: 16px;
+    border: 1.5px solid #555555;
+    background-color: var(--color-bg);
+    transform: translate3d(calc(var(--slide-progress, 0) * var(--rail-step)), -50%, 0);
+    pointer-events: none;
+    z-index: 2;
+    will-change: transform;
+  }
+
+  .carousel-marker {
+    position: relative;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bar-w);
+    min-block-size: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    z-index: 1;
+  }
+
+  /* Expand clickable hit area to 24x24px without shifting bar geometry */
+  .carousel-marker::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline: -11px;
+  }
+
+  .carousel-marker::before {
+    content: '';
+    display: block;
+    inline-size: var(--bar-w);
+    block-size: 16px;
+    background-color: #767676;
+  }
+
+  .carousel-marker:hover::before {
+    background-color: var(--color-fg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-track {
+      scroll-behavior: smooth;
+    }
   }
 
   .project-media figcaption {

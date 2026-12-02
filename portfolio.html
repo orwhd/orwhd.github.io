@@ -7,9 +7,9 @@
   <title>Portfolio | Zed Xu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=7">
-  <script src="./portfolio.js?v=2" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="./styles.css?v=14">
+  <script src="./portfolio.js?v=5" defer></script>
 </head>
 <body class="page-document">
   <main class="text-area">
@@ -40,15 +40,53 @@
             <p class="project-repo"><a href="https://github.com/orwhd/Libra-Research"><strong>Repo here</strong><span class="visually-hidden"> for Libra Research</span></a></p>
           </div>
           <div class="project-media">
-            <a class="media-link" href="./assets/libra-research-architecture.png" aria-label="Open full-size Libra Research system architecture diagram">
-              <img
-                src="./assets/libra-research-architecture.png"
-                alt="Libra Research system architecture showing User and Data Sources entering an Orchestrator Agent that dispatches Miner, Data, Analysis, Visualization, and Validation agents backed by State Store, Sandbox, Catalog, and Headless Chromium, feeding an infinite-canvas web client."
-                width="3600"
-                height="1480"
-                fetchpriority="high"
-              >
-            </a>
+            <section
+              class="carousel"
+              aria-roledescription="carousel"
+              aria-label="Libra Research screenshots"
+              data-hover-scrub="true"
+            >
+              <div class="carousel-stage">
+                <div class="carousel-track" tabindex="0" role="group" aria-label="Slides">
+                  <div
+                    class="carousel-slide"
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="1 of 2"
+                    data-marker-name="Show infinite canvas view (slide 1 of 2)"
+                  >
+                    <a class="media-link" href="./assets/libra-canvas.jpg" aria-label="Open full-size Libra Research infinite canvas screenshot">
+                      <img
+                        src="./assets/libra-canvas.jpg"
+                        alt="Libra Research infinite canvas showing linked interactive HCI trend charts and topic evolution heatmaps connected by dashed arrows on a dotted grid."
+                        width="1024"
+                        height="634"
+                        fetchpriority="high"
+                      >
+                    </a>
+                  </div>
+                  <div
+                    class="carousel-slide"
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="2 of 2"
+                    data-marker-name="Show multi-agent collaboration view (slide 2 of 2)"
+                  >
+                    <a class="media-link" href="./assets/libra-agents.jpg" aria-label="Open full-size Libra Research multi-agent collaboration screenshot">
+                      <img
+                        src="./assets/libra-agents.jpg"
+                        alt="Libra Research multi-agent workspace displaying Boss, Paper, Data, Analysis, Validation, and Support agents arranged on a dotted canvas."
+                        width="1024"
+                        height="634"
+                      >
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <p class="visually-hidden" role="status" aria-live="polite"></p>
+              <nav class="carousel-markers" aria-label="Choose a slide"></nav>
+            </section>
           </div>
         </div>
         <p class="project-description">
