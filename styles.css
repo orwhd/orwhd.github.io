@@ -96,8 +96,9 @@
   }
 
   .page-centered .text-area {
-    max-inline-size: 46rem;
+    max-inline-size: 64rem;
     padding-block-start: 6.5dvh;
+    padding-inline: clamp(1rem, 7vw, 6rem);
     text-align: center;
   }
 
@@ -508,7 +509,7 @@
   }
 
   .about-bio {
-    max-inline-size: 62ch;
+    max-inline-size: 78ch;
     line-height: 1.65;
   }
 
@@ -538,7 +539,7 @@
     flex-direction: column;
     align-items: center;
     gap: 0.35rem;
-    max-inline-size: 58ch;
+    max-inline-size: 74ch;
   }
 
   .subpage-item h2 {
