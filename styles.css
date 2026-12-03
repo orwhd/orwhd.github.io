@@ -488,8 +488,11 @@
   }
 
   .project-description {
-    max-inline-size: 72ch;
+    inline-size: 100%;
+    max-inline-size: none;
     line-height: 1.65;
+    text-align: justify;
+    text-wrap: normal;
   }
 
   .project-description + .project-description {
@@ -714,6 +717,10 @@
     .project-media {
       flex-basis: auto;
       inline-size: 100%;
+    }
+
+    .project-description {
+      text-align: start;
     }
 
     .cv-row-head {
