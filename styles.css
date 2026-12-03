@@ -19,6 +19,7 @@
     font-family: var(--font-sans);
     line-height: 1.5;
     overflow-wrap: break-word;
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -110,14 +111,47 @@
 }
 
 @layer components {
-  /* Homepage vertical stack (wttdotm.com aesthetic) */
+  /* Homepage layout & vertical stack */
+  .home-layout {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: clamp(1.5rem, 6vw, 5.25rem);
+  }
+
   .home-stack {
+    min-inline-size: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-section);
     font-weight: 600;
     text-align: start;
+  }
+
+  .home-mascot {
+    flex: 0 0 auto;
+    align-self: center;
+    margin-block-start: 2.25rem;
+    inline-size: clamp(220px, 31vw, 396px);
+    user-select: none;
+  }
+
+  .home-mascot-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+    cursor: pointer;
+  }
+
+  .home-mascot-svg [data-eye] {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .home-mascot-svg [data-eye].is-dragging {
+    cursor: grabbing;
   }
 
   .home-identity {
@@ -658,6 +692,17 @@
     .text-area {
       padding-block: 3dvh 6dvh;
       padding-inline: 5vw;
+    }
+
+    .home-layout {
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .home-mascot {
+      align-self: flex-start;
+      margin-block-start: 0;
+      inline-size: 200px;
     }
 
     .project-header {

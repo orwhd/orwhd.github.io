@@ -5,49 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="zed xu — aspiring interaction designer and researcher. portfolio and selected projects.">
   <title>zed xu</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v=19">
+  <script src="./home.js?v=3" defer></script>
 </head>
-<body class="page-centered">
+<body class="page-document">
   <main class="text-area">
-    <div class="home-stack">
-      <header class="home-identity">
-        <h1 class="site-name">zed xu</h1>
-        <p>aspiring interaction designer and researcher</p>
-        <p class="primary-links">
-          <a href="./portfolio.html">portfolio</a>
-          <!-- Add CV back anytime: &amp; <a href="./cv.html">cv</a> -->
-        </p>
-      </header>
+    <div class="home-layout">
+      <div class="home-stack">
+        <header class="home-identity">
+          <h1 class="site-name">zed xu</h1>
+          <p>aspiring interaction designer and researcher</p>
+          <p class="primary-links">
+            <a href="./portfolio.html">portfolio</a>
+            <!-- Add CV back anytime: &amp; <a href="./cv.html">cv</a> -->
+          </p>
+        </header>
 
-      <section class="home-section">
-        <h2 class="section-label">links</h2>
-        <nav aria-label="Primary">
-          <ul class="link-list">
-            <li><a href="./about.html">about</a></li>
-            <li><a href="./gamejams.html">game jams</a></li>
-            <li><a href="./small-joys.html">small joys</a></li>
-            <li><a href="./honors.html">honors</a></li>
-          </ul>
-        </nav>
-      </section>
+        <section class="home-section">
+          <h2 class="section-label">links</h2>
+          <nav aria-label="Primary">
+            <ul class="link-list">
+              <li><a href="./about.html">about</a></li>
+              <li><a href="./gamejams.html">game jams</a></li>
+              <li><a href="./small-joys.html">small joys</a></li>
+              <li><a href="./honors.html">honors</a></li>
+            </ul>
+          </nav>
+        </section>
 
-      <section class="home-section">
-        <h2 class="section-label">connect</h2>
-        <nav aria-label="Social">
-          <ul class="link-list link-list-inline">
-            <li><a href="https://github.com/orwhd" aria-label="gh — GitHub profile">gh</a></li>
-            <li><a href="https://www.instagram.com/singchille/" aria-label="ig — Instagram profile">ig</a></li>
-            <!-- Add more social abbreviations when ready, e.g.:
-            <li><a href="https://linkedin.com/in/your-handle" aria-label="li — LinkedIn profile">li</a></li>
-            <li><a href="https://x.com/your-handle" aria-label="tw — X profile">tw</a></li>
-            -->
-          </ul>
-        </nav>
-        <p class="email-text">zxx2322 (at) 163 (dot) com</p>
-      </section>
+        <section class="home-section">
+          <h2 class="section-label">connect</h2>
+          <nav aria-label="Social">
+            <ul class="link-list link-list-inline">
+              <li><a href="https://github.com/orwhd" aria-label="gh — GitHub profile">gh</a></li>
+              <li><a href="https://www.instagram.com/singchille/" aria-label="ig — Instagram profile">ig</a></li>
+              <!-- Add more social abbreviations when ready, e.g.:
+              <li><a href="https://linkedin.com/in/your-handle" aria-label="li — LinkedIn profile">li</a></li>
+              <li><a href="https://x.com/your-handle" aria-label="tw — X profile">tw</a></li>
+              -->
+            </ul>
+          </nav>
+          <p class="email-text">zxx2322 (at) 163 (dot) com</p>
+        </section>
+      </div>
+
+      <div class="home-mascot" aria-hidden="true">
+        <svg class="home-mascot-svg" viewBox="-16 -16 212 208" fill="none" focusable="false">
+          <defs>
+            <radialGradient id="sclera-grad" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="68%" stop-color="#f6f7f2" />
+              <stop offset="100%" stop-color="#e3e5de" />
+            </radialGradient>
+            <filter id="eye-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="1.8" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.12" />
+            </filter>
+          </defs>
+
+          <polygon
+            points="72.5,2.5 114.5,23 129.5,44.5 124.5,81 136.5,116.5 124.5,123 129.5,134 129.5,143 118.5,173.5 84.5,173.5 37,134 2.5,78 17.5,20.5"
+            fill="#ffffff"
+            stroke="#212121"
+            stroke-width="4.2"
+            stroke-linejoin="miter"
+            stroke-miterlimit="8"
+          />
+
+          <g data-eye="left" filter="url(#eye-shadow)">
+            <circle cx="88.5" cy="91" r="23.5" fill="url(#sclera-grad)" />
+            <circle data-pupil="left" cx="88.5" cy="91" r="10.8" fill="#000000" />
+          </g>
+
+          <g data-eye="right" filter="url(#eye-shadow)">
+            <circle cx="150" cy="86.5" r="21" fill="url(#sclera-grad)" />
+            <circle data-pupil="right" cx="150" cy="86.5" r="9.6" fill="#000000" />
+          </g>
+        </svg>
+      </div>
     </div>
   </main>
 </body>
